@@ -1,13 +1,12 @@
+# QueryDeck
 <div align="center">
 
-<img src="frontend/src/assets/brand/logo-full-light.svg" alt="QueryDeck" width="320" />
 
 ### Design databases. Build SQL visually. Run it safely.
 
 A visual database and SQL workspace for developers and students.
 Design schemas, build queries without typing SQL, run them on sample data, and keep everything organised.
 
-[Installation](docs/INSTALLATION.md) · [Features](docs/FEATURES.md) · [API reference](docs/API.md)
 
 </div>
 
