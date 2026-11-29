@@ -1,6 +1,7 @@
-# QueryDeck
+
 <div align="center">
 
+# QueryDeck
 
 ### Design databases. Build SQL visually. Run it safely.
 
