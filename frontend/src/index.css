@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette as RGB triplets. Accent values are replaced at runtime by the theme picker. */
+@layer base {
+  :root {
+    --c-primary: 101 146 135;      /* #659287 */
+    --c-secondary: 136 189 164;    /* #88BDA4 */
+    --c-accent: 177 211 185;       /* #B1D3B9 */
+    --c-background: 230 242 221;   /* #E6F2DD */
+    --c-ink: 28 42 39;             /* #1C2A27 */
+    --c-line: 211 230 203;         /* light border */
+    --c-dark-bg: 28 42 39;         /* #1C2A27 */
+    --c-dark-card: 42 60 55;       /* #2A3C37 */
+    --c-dark-border: 58 76 71;     /* #3A4C47 */
+  }
+
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans text-ink dark:text-white bg-background dark:bg-dark-bg;
+    background-image:
+      radial-gradient(900px circle at 0% -10%, rgb(var(--c-accent) / 0.45), transparent 55%),
+      radial-gradient(700px circle at 100% 0%, rgb(var(--c-secondary) / 0.22), transparent 50%);
+    background-attachment: fixed;
+  }
+  html.dark body {
+    background-image: radial-gradient(800px circle at 50% -20%, rgb(var(--c-primary) / 0.14), transparent 60%);
+  }
+
+  ::selection {
+    background: rgb(var(--c-primary) / 0.3);
+  }
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden bg-line/70 dark:bg-dark-border;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/5;
+    animation: skeleton-sweep 1.6s ease-in-out infinite;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+}
+
+@keyframes skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-secondary) / 0.6) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
